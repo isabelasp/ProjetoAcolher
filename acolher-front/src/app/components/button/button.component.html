@@ -1,0 +1,9 @@
+<button
+  class="ui-button"
+  [class.ui-button--primary]="variant === 'primary'"
+  [type]="type"
+  [disabled]="disabled"
+  (click)="handleClick($event)"
+>
+  <ng-content></ng-content>
+</button>

@@ -1,0 +1,99 @@
+<main class="registration-page">
+  <section class="registration-card" aria-labelledby="registration-title">
+    <header class="registration-header">
+      <a class="back-button" routerLink="/family" aria-label="Voltar para o início">‹</a>
+      <h1 id="registration-title">Cadastro da Criança</h1>
+      <span class="step-badge">Etapa 2 de 2</span>
+    </header>
+    <form class="registration-form" [formGroup]="childForm" (ngSubmit)="onSubmit()">
+      <label class="field"
+        ><span>Nome</span
+        ><input
+          formControlName="name"
+          name="name"
+          placeholder="Nome da criança"
+          autocomplete="off"
+        />
+        @if (childForm.controls.name.touched && childForm.controls.name.invalid) {
+        <small class="field-error">Informe o nome da criança.</small> }
+      </label>
+      <div class="field-row">
+        <label class="field"
+          ><span>Data de Nascimento</span
+          ><input formControlName="birthDate" name="birthDate" type="date" /> @if
+          (childForm.controls.birthDate.touched && childForm.controls.birthDate.invalid) {
+          <small class="field-error">Informe a data de nascimento.</small> }
+        </label>
+        <label class="field"
+          ><span>Responsável</span
+          ><input
+            formControlName="responsible"
+            name="responsible"
+            placeholder="Nome do responsável"
+            autocomplete="name"
+          />
+          @if (childForm.controls.responsible.touched && childForm.controls.responsible.invalid) {
+          <small class="field-error">Informe o nome do responsável.</small> }
+        </label>
+      </div>
+      <label class="field"
+        ><span>Nível de Suporte</span
+        ><select formControlName="supportLevel" name="supportLevel">
+          <option>Nível 1</option>
+          <option>Nível 2</option>
+          <option>Nível 3</option>
+        </select></label
+      >
+      <fieldset class="choice-group">
+        <legend>Interesses / Hiperfoco</legend>
+        <div class="chips">
+          @for (interest of interests(); track interest) {
+          <button
+            class="chip"
+            [class.chip--selected]="selectedInterests().includes(interest)"
+            [attr.aria-pressed]="selectedInterests().includes(interest)"
+            type="button"
+            (click)="toggleInterest(interest)"
+          >
+            {{ interest }}
+          </button>
+          }
+          <label class="add-interest"
+            ><span aria-hidden="true">＋</span
+            ><input
+              #interestInput
+              aria-label="Adicionar interesse"
+              placeholder="Adicionar"
+              (keydown.enter)="$event.preventDefault(); addInterest(interestInput)"
+          /></label>
+        </div>
+      </fieldset>
+      <fieldset class="choice-group">
+        <legend>Sensibilidades Sensoriais</legend>
+        <div class="checkbox-list">
+          @for (sensitivity of sensoryOptions; track sensitivity) {
+          <label class="checkbox-option"
+            ><input
+              type="checkbox"
+              [checked]="selectedSensitivities().includes(sensitivity)"
+              (change)="toggleSensitivity(sensitivity)"
+            /><span>{{ sensitivity }}</span></label
+          >
+          }
+        </div>
+      </fieldset>
+      <label class="field observations-field"
+        ><span>Observações</span
+        ><textarea
+          formControlName="observations"
+          name="observations"
+          placeholder="Escreva informações importantes aqui..."
+          rows="3"
+        ></textarea>
+      </label>
+      <app-button variant="primary" type="submit" [disabled]="isSubmitting()"
+        >{{ isSubmitting() ? 'Salvando...' : 'Salvar registro' }}</app-button
+      >
+    </form>
+  </section>
+</main>

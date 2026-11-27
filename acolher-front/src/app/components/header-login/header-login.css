@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.header-login__content {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.brand-header {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 35px;
+  text-align: center;
+  width: 100%;
+}
+
+.brand-header h1 {
+  color: var(--acolher-color-primary);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.brand-header p {
+  color: var(--acolher-color-text-muted);
+  font-size: var(--acolher-font-size-xs);
+  font-weight: var(--acolher-font-weight-semibold);
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  margin: var(--acolher-space-1) 0 0;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  display: flex;
+  filter: drop-shadow(var(--acolher-shadow-logo));
+  height: 128px;
+  justify-content: center;
+  margin-bottom: var(--acolher-space-2);
+  width: 128px;
+}
+
+.brand-logo img {
+  height: 100%;
+  width: 100%;
+}

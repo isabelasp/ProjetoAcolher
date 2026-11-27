@@ -1,0 +1,51 @@
+<main class="criar-conta">
+  <section class="criar-conta-card" aria-labelledby="login-title">
+    <app-header-login></app-header-login>
+
+    <form class="criar-conta-form" [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+      <app-input
+        id="field-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        formControlName="email"
+        [label]="texts.form.emailLabel"
+        [placeholder]="texts.form.emailPlaceholder"
+        [required]="true"
+        [error]="emailError"
+      />
+      <app-input
+        id="field-password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="password"
+        [label]="texts.form.passwordLabel"
+        [placeholder]="texts.form.passwordPlaceholder"
+        [required]="true"
+        [showPasswordToggle]="true"
+        [error]="passwordError"
+      />
+      <app-input
+        id="field-confirm-password"
+        name="confirmPassword"
+        type="password"
+        autocomplete="new-password"
+        formControlName="confirmPassword"
+        [label]="texts.form.comfirmarpasswordLabel"
+        [placeholder]="texts.form.confirmarpasswordPlaceholder"
+        [required]="true"
+        [showPasswordToggle]="true"
+        [error]="confirmPasswordError"
+      />
+      <app-button variant="primary" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Criando conta...' : texts.form.submit }}
+      </app-button>
+    </form>
+
+    <footer class="criar-conta-footer">
+      <span>Já possui uma conta?</span>
+      <a routerLink="/">Entrar</a>
+    </footer>
+  </section>
+</main>

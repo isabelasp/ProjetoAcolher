@@ -1,0 +1,32 @@
+{
+  "brand": {
+    "logoLabel": "Logotipo Acolher",
+    "name": "Acolher",
+    "tagline": "ORGANIZA • CONECTA • APOIA • TRANSFORMA"
+  },
+  "form": {
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "nome@example.com",
+    "emailRequired": "Informe seu e-mail.",
+    "emailInvalid": "Informe um e-mail válido.",
+    "passwordLabel": "Senha",
+    "passwordPlaceholder": "••••••••••••",
+    "passwordRequired": "Informe sua senha.",
+    "forgotPassword": "Esqueci minha senha",
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "divider": "ou",
+    "google": "Continuar com Google",
+    "googleClientIdMissing": "O login com Google ainda não está configurado.",
+    "googleButtonLoadError": "Não foi possível carregar o login do Google. Tente novamente mais tarde.",
+    "googleLoginSuccess": "Conta Google conectada:",
+    "passwordLoginUnavailable": "O login com e-mail e senha ainda não está disponível.",
+    "loginSuccess": "Login realizado com sucesso.",
+    "loginInvalidCredentials": "E-mail ou senha incorretos.",
+    "loginUnexpectedError": "Não foi possível entrar agora. Tente novamente mais tarde.",
+    "createAccountPrompt": "Não tem conta?",
+    "createAccount": "Criar conta",
+    "comfirmarpasswordLabel": "Confirmar a Senha",
+    "confirmarpasswordPlaceholder": "••••••••••••"
+  }
+}

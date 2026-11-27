@@ -1,0 +1,125 @@
+<main class="family-page">
+  <section class="family-card" aria-labelledby="family-title">
+    <header class="family-header">
+      <a class="back-button" routerLink="/" aria-label="Voltar para o início">←</a>
+      <h1 id="family-title">Cadastro da Família</h1>
+      <span class="step-badge">Etapa 1 de 2</span>
+    </header>
+    <form class="family-form" [formGroup]="familyForm" (ngSubmit)="onSubmit()">
+      <label class="field">
+        <span>Nome da Família / Responsável Principal</span>
+        <input
+          formControlName="primaryContact"
+          name="primaryContact"
+          placeholder="Ex: Família Silva ou Nome do responsável"
+          autocomplete="name"
+        />
+        @if (familyForm.controls.primaryContact.touched &&
+        familyForm.controls.primaryContact.invalid) {
+        <small class="field-error">Informe o nome da família ou do responsável.</small>
+        }
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Grau de Parentesco</span>
+          <select formControlName="kinship" name="kinship">
+            <option>Mãe</option>
+            <option>Pai</option>
+            <option>Avó</option>
+            <option>Avô</option>
+            <option>Tutor(a)</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Telefone / WhatsApp</span>
+          <input
+            formControlName="phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="(00) 00000-0000"
+            (input)="formatPhone($event)"
+          />
+          @if (familyForm.controls.phone.touched && familyForm.controls.phone.invalid) {
+          <small class="field-error">Informe um telefone válido.</small>
+          }
+        </label>
+      </div>
+      <label class="field">
+        <span>E-mail de Contato</span>
+        <input
+          formControlName="email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          placeholder="exemplo@email.com"
+        />
+        @if (familyForm.controls.email.touched && familyForm.controls.email.invalid) {
+        <small class="field-error"
+          >{{ familyForm.controls.email.hasError('required') ? 'Informe o e-mail de contato.' :
+          'Informe um e-mail válido.' }}</small
+        >
+        }
+      </label>
+      <fieldset class="choice-group">
+        <legend>Rede de Apoio e Terapeutas</legend>
+        <div class="chips">
+          @for (option of supportOptions(); track option) {
+          <button
+            class="chip"
+            [class.chip--selected]="selectedSupport().includes(option)"
+            [attr.aria-pressed]="selectedSupport().includes(option)"
+            type="button"
+            (click)="toggleSupport(option)"
+          >
+            {{ option }}
+          </button>
+          }
+          <label class="add-option"
+            ><span aria-hidden="true">＋</span
+            ><input
+              #supportInput
+              aria-label="Adicionar rede de apoio ou terapeuta"
+              placeholder="Adicionar"
+              (keydown.enter)="$event.preventDefault(); addSupport(supportInput)"
+          /></label>
+        </div>
+      </fieldset>
+      <fieldset class="choice-group">
+        <legend>Preferências de Comunicação e Rotina</legend>
+        <div class="checkbox-list">
+          <label class="checkbox-option"
+            ><input type="checkbox" formControlName="routineAlerts" /><span
+              >Receber alertas de rotina e transições</span
+            ></label
+          >
+          <label class="checkbox-option"
+            ><input type="checkbox" formControlName="shareReports" /><span
+              >Compartilhar relatórios com terapeutas</span
+            ></label
+          >
+          <label class="checkbox-option"
+            ><input type="checkbox" formControlName="soundNotifications" /><span
+              >Ativar notificações sonoras suaves</span
+            ></label
+          >
+        </div>
+      </fieldset>
+      <label class="field observations-field">
+        <span>Observações da Família</span>
+        <textarea
+          formControlName="observations"
+          name="observations"
+          placeholder="Informações importantes sobre a rotina da família..."
+          rows="3"
+        ></textarea>
+      </label>
+      <app-button variant="primary" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Salvando...' : 'Avançar para Cadastro da Criança' }}
+      </app-button>
+    </form>
+  </section>
+</main>

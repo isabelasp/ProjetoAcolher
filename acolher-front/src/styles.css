@@ -1,0 +1,70 @@
+﻿:root {
+  color-scheme: light;
+
+  --acolher-color-surface: #faf8f5;
+  --acolher-color-page: #f7f6f2;
+  --acolher-color-primary: #273830;
+  --acolher-color-primary-hover: #1e2c26;
+  --acolher-color-text: #1f2923;
+  --acolher-color-text-muted: #717d77;
+  --acolher-color-border: #e3dfd7;
+  --acolher-color-control-border: #d8d4ca;
+  --acolher-color-input-background: #ffffff;
+  --acolher-color-on-primary: #ffffff;
+  --acolher-color-placeholder: #9ca3af;
+  --acolher-color-error: #983932;
+
+  --acolher-border-width: 1px;
+  --acolher-border-control: var(--acolher-border-width) solid var(--acolher-color-control-border);
+  --acolher-border-radius-control: 12px;
+  --acolher-border-radius-card: 24px;
+  --acolher-control-height: 40px;
+  --acolher-control-padding-block: 8px;
+  --acolher-control-padding-inline: 16px;
+  --acolher-control-font-size: 14px;
+  --acolher-control-line-height: 22px;
+  --acolher-font-size-sm: 12px;
+  --acolher-font-size-xs: 9.5px;
+  --acolher-font-weight-medium: 500;
+  --acolher-font-weight-semibold: 600;
+  --acolher-content-width: 340px;
+  --acolher-layout-gap: var(--acolher-space-4);
+  --acolher-space-1: 4px;
+  --acolher-space-2: 8px;
+  --acolher-space-3: 12px;
+  --acolher-space-4: 16px;
+  --acolher-space-5: 20px;
+  --acolher-space-6: 24px;
+  --acolher-space-8: 32px;
+  --acolher-shadow-card: 0 20px 45px rgba(39, 56, 48, 0.13);
+  --acolher-shadow-logo: 0 1px 2px rgba(39, 56, 48, 0.1);
+  --acolher-shadow-focus: 0 0 0 2px rgba(39, 56, 48, 0.12);
+
+  color: var(--acolher-color-text);
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--acolher-color-surface);
+  color: var(--acolher-color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
