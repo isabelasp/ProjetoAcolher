@@ -1,0 +1,14 @@
+<nav class="bottom-navigation" aria-label="Navegação principal">
+  <a class="nav-item" [class.active]="activeTab() === 'Início'" routerLink="/home" [attr.aria-current]="activeTab() === 'Início' ? 'page' : null">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 10 8-7 8 7v9a2 2 0 0 1-2 2h-4v-7h-4v7H6a2 2 0 0 1-2-2v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>
+    <span>Início</span>
+  </a>
+  <a class="nav-item" [class.active]="activeTab() === 'Rotina'" routerLink="/minha-rotina" [attr.aria-current]="activeTab() === 'Rotina' ? 'page' : null">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7" /><path d="M8 3v4m8-4v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    <span>Rotina</span>
+  </a>
+  <a class="nav-item" [class.active]="activeTab() === 'Perfil'" routerLink="/perfil" [attr.aria-current]="activeTab() === 'Perfil' ? 'page' : null">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" /><path d="M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    <span>Perfil</span>
+  </a>
+</nav>

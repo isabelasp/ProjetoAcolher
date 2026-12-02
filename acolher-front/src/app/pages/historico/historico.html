@@ -1,0 +1,49 @@
+<main class="history-page">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="system-icons" aria-hidden="true"><i></i><svg viewBox="0 0 20 16"><path d="M2 5.5a12 12 0 0 1 16 0M5 9a7 7 0 0 1 10 0M8 12.5a3 3 0 0 1 4 0"/></svg><svg class="battery" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3"/><path d="M24 5v4"/><rect class="battery-fill" x="3" y="3" width="15" height="8" rx="1"/></svg></span></div>
+    <div class="history-scroll">
+      <header class="history-header"><div><h1>Histórico</h1><p>Acompanhamento mensal dos registros e crises</p></div><button class="filter-button" type="button" aria-label="Filtrar por ambiente" [attr.aria-expanded]="showFilters()" (click)="showFilters.update(value => !value)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4M7 3v4m6 1v4m-3 1v4"/></svg></button></header>
+      @if (showFilters()) { <label class="environment-filter">Ambiente <select [value]="environmentFilter()" (change)="environmentFilter.set(environmentSelect.value)" #environmentSelect><option>Todos</option><option>Casa</option><option>Escola</option><option>Rua</option><option>Consultório</option><option>Outro</option></select></label> }
+
+      <div class="range-tabs" role="tablist" aria-label="Período do histórico">
+        @for (option of ['Semana', 'Mês', '3 Meses']; track option) { <button type="button" role="tab" [attr.aria-selected]="range() === option" [class.active]="range() === option" (click)="range.set($any(option))">{{ option }}</button> }
+      </div>
+
+      <section class="metrics-grid" aria-label="Resumo do período">
+        <article class="metric-card"><div class="metric-heading"><h2>EVENTOS</h2><span class="metric-icon trend">⌁</span></div><p class="metric-value">{{ filteredRecords().length }}<small> / {{ range() }}</small></p><p class="metric-caption"><i class="green-dot"></i> Registros no período</p></article>
+        <article class="metric-card"><div class="metric-heading"><h2>SENSIBILIDADE</h2><span class="metric-icon clock">◷</span></div><p class="metric-value">{{ peakHour() }} <small class="peak-badge">Pico</small></p><p class="metric-caption">Após almoço / retorno</p></article>
+      </section>
+
+      <section class="report-card chart-card" aria-labelledby="chart-title">
+        <div class="report-heading"><div><h2 id="chart-title">{{ mode() === 'Gráfico' ? 'FREQUÊNCIA POR PERÍODO' : 'REGISTROS DO PERÍODO' }}</h2><p>{{ currentMonth }}</p></div><div class="view-switch" role="tablist" aria-label="Tipo de visualização"><button type="button" role="tab" [class.active]="mode() === 'Gráfico'" [attr.aria-selected]="mode() === 'Gráfico'" (click)="mode.set('Gráfico')"><span class="chart-mark">▮</span> Gráfico</button><button type="button" role="tab" [class.active]="mode() === 'Lista'" [attr.aria-selected]="mode() === 'Lista'" (click)="mode.set('Lista')"><span class="list-mark">☷</span> Lista de Registros</button></div></div>
+
+        @if (mode() === 'Gráfico') {
+          <div class="chart-legend"><span><i class="morning"></i>Manhã</span><span><i class="afternoon"></i>Tarde</span><span><i class="evening"></i>Noite</span></div>
+          @if (filteredRecords().length) {
+            <div class="bar-chart" role="img" aria-label="Frequência de registros por período do dia">
+              @for (bar of weeklyBars(); track bar.label) { <div class="bar-group"><div class="bar-track"><div class="bar-stack" [style.height.%]="bar.height"><i class="bar-morning" [style.flex]="bar.morning || 0.15"></i><i class="bar-afternoon" [style.flex]="bar.afternoon || 0.15"></i><i class="bar-evening" [style.flex]="bar.evening || 0.15"></i></div></div><span>{{ bar.label }}</span></div> }
+            </div>
+            <div class="chart-insight"><span>Maior incidência: <strong>{{ triggerSummaries()[0]?.name ?? 'Sem registros' }}</strong></span><span class="improve"><i></i> Padrão acompanhado</span></div>
+          } @else { <p class="empty-state">Nenhum registro neste período. Os novos registros aparecerão aqui.</p> }
+        } @else {
+          @if (filteredRecords().length) {
+            <div class="record-list">
+              @for (record of filteredRecords(); track record.timestamp + record.summary) {
+                <article class="record-row"><span class="record-date"><strong>{{ recordDate(record.timestamp) }}</strong><small>{{ recordTime(record.timestamp) }}</small></span><span class="record-copy"><strong>{{ record.trigger }}</strong><small>{{ record.summary }} · {{ record.environment }}</small></span><button type="button" class="detail-button" (click)="selectedRecord.set(record)" [attr.aria-label]="'Ver detalhes de ' + record.summary">›</button></article>
+              }
+            </div>
+          } @else { <p class="empty-state">Nenhum registro neste período. Os novos registros aparecerão aqui.</p> }
+        }
+      </section>
+
+      <section class="report-card triggers-card" aria-labelledby="triggers-title"><div class="report-heading"><h2 id="triggers-title">GATILHOS MAIS MAPEADOS</h2><span>Top 3</span></div>
+        @if (triggerSummaries().length) { @for (trigger of triggerSummaries(); track trigger.name) { <div class="trigger-row"><div class="trigger-label"><i></i><strong>{{ trigger.name }}</strong><span>{{ trigger.percent }}%</span></div><div class="trigger-track"><i [style.width.%]="trigger.percent"></i></div></div> } } @else { <p class="empty-state compact">Os gatilhos registrados serão resumidos aqui.</p> }
+      </section>
+    </div>
+    <app-bottom-navigation activeTab="Início" />
+  </div>
+</main>
+
+@if (selectedRecord(); as record) {
+  <div class="modal-backdrop" (click)="closeRecord()" (keydown.escape)="closeRecord()"><section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title" (click)="$event.stopPropagation()"><div class="dialog-heading"><div><p>{{ recordDate(record.timestamp) }} · {{ recordTime(record.timestamp) }}</p><h2 id="detail-title">{{ record.summary }}</h2></div><button class="close-button" type="button" aria-label="Fechar" (click)="closeRecord()">×</button></div><dl><div><dt>O que aconteceu antes?</dt><dd>{{ record.trigger }}</dd></div><div><dt>Ambiente</dt><dd>{{ record.environment }}</dd></div><div><dt>Intensidade</dt><dd>{{ record.intensity }} · {{ intensityName(record.intensity) }}</dd></div><div><dt>Duração aproximada</dt><dd>{{ record.duration }}</dd></div><div><dt>Observações</dt><dd>{{ record.observations || 'Nenhuma observação registrada.' }}</dd></div></dl><button class="done-button" type="button" (click)="closeRecord()">Fechar</button></section></div>
+}

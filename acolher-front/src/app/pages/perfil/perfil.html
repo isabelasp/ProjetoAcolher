@@ -1,0 +1,41 @@
+<main class="profile-page">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="system-icons" aria-hidden="true"><i></i><svg viewBox="0 0 20 16"><path d="M2 5.5a12 12 0 0 1 16 0M5 9a7 7 0 0 1 10 0M8 12.5a3 3 0 0 1 4 0"/></svg><svg class="battery" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3"/><path d="M24 5v4"/><rect class="battery-fill" x="3" y="3" width="15" height="8" rx="1"/></svg></span></div>
+    <div class="profile-scroll">
+      <header class="page-header"><a routerLink="/home" class="back-button" aria-label="Voltar para início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg></a><h1>Perfil</h1></header>
+
+      <section class="family-card" aria-label="Dados da família">
+        <span class="family-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="m3 12 11-9 11 9M6 10v14h16V10M11 24v-8h6v8"/></svg></span>
+        <div><h2>{{ familyName() }}</h2><p>{{ email() }}</p></div>
+      </section>
+
+      <h2 class="section-title">Criança</h2>
+      <section class="child-card" aria-label="Perfil da criança">
+        <div class="child-details"><span class="child-avatar" aria-hidden="true">👦</span><div><h3>{{ childName() }}</h3><p>{{ childAge() }}</p></div></div>
+        <div class="support-row"><span>Nível de Suporte:</span><strong>{{ supportLevel() }}</strong></div>
+      </section>
+
+      <nav class="settings-card" aria-label="Opções do perfil">
+        <button type="button" (click)="openEdit()"><span>Editar perfil</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+        <button type="button" (click)="dialog.set('about')"><span>Sobre o app</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+        <button type="button" (click)="logout()"><span>Sair</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+      </nav>
+    </div>
+    <app-bottom-navigation activeTab="Perfil" />
+  </div>
+</main>
+
+@if (dialog() === 'about') {
+  <div class="modal-backdrop" (click)="closeDialog()" (keydown.escape)="closeDialog()"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title" (click)="$event.stopPropagation()"><button class="close-button" type="button" aria-label="Fechar" (click)="closeDialog()">×</button><span class="about-mark" aria-hidden="true">A</span><h2 id="about-title">Acolher</h2><p class="version">Versão 1.0</p><p>Um espaço de apoio para tornar a rotina mais previsível, acolhedora e acessível para cada criança e sua família.</p><button class="primary-button" type="button" (click)="closeDialog()">Entendi</button></section></div>
+}
+
+@if (dialog() === 'edit') {
+  <div class="modal-backdrop" (click)="closeDialog()" (keydown.escape)="closeDialog()"><section class="dialog edit-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-title" (click)="$event.stopPropagation()"><div class="dialog-heading"><h2 id="edit-title">Editar perfil</h2><button class="close-button" type="button" aria-label="Fechar" (click)="closeDialog()">×</button></div><form (submit)="$event.preventDefault(); saveProfile()">
+    <h3>Família</h3><label for="family-name">Nome da família</label><input id="family-name" [value]="editFamilyName()" (input)="editFamilyName.set(familyNameInput.value)" #familyNameInput />
+    <label for="family-email">E-mail de contato</label><input id="family-email" type="email" [value]="editEmail()" (input)="editEmail.set(emailInput.value)" #emailInput />
+    <h3>Criança</h3><label for="child-name">Nome</label><input id="child-name" [value]="editChildName()" (input)="editChildName.set(childNameInput.value)" #childNameInput />
+    <label for="child-birthdate">Data de nascimento</label><input id="child-birthdate" type="date" [value]="editBirthDate()" (input)="editBirthDate.set(birthDateInput.value)" #birthDateInput />
+    <label for="support-level">Nível de suporte</label><select id="support-level" [value]="editSupportLevel()" (change)="editSupportLevel.set(supportSelect.value)" #supportSelect><option>Nível 1</option><option>Nível 2</option><option>Nível 3</option></select>
+    <button class="primary-button" type="submit">Salvar alterações</button>
+  </form></section></div>
+}

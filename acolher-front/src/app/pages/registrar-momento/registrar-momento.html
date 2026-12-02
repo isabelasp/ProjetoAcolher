@@ -1,0 +1,42 @@
+<main class="moment-page">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true"><i></i><svg viewBox="0 0 20 16"><path d="M2 5.5a12 12 0 0 1 16 0M5 9a7 7 0 0 1 10 0M8 12.5a3 3 0 0 1 4 0"/></svg><svg class="battery" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3"/><path d="M24 5v4"/><rect class="battery-fill" x="3" y="3" width="15" height="8" rx="1"/></svg></span></div>
+    <header class="page-header">
+      <a routerLink="/home" class="back-button" aria-label="Voltar para início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg></a>
+      <h1>Registrar Momento</h1>
+      <span class="comfort-badge"><i></i>Acolher</span>
+    </header>
+
+    @if (saved()) {
+      <section class="success-state" role="status">
+        <span class="success-icon">✓</span><h2>Registro salvo</h2><p>Obrigado por registrar esse momento. Essas informações ajudam a entender o que pode apoiar a criança.</p>
+        <a routerLink="/home">Voltar para início</a>
+      </section>
+    } @else {
+      <form class="moment-form" (submit)="$event.preventDefault(); save()">
+        <label class="field-label" for="summary">O que aconteceu?</label>
+        <input id="summary" required [value]="summary()" (input)="summary.set(summaryInput.value)" #summaryInput placeholder="Breve resumo..." />
+
+        <label class="field-label trigger-label" for="trigger">O que aconteceu antes?</label>
+        <div class="select-wrap"><select id="trigger" [value]="trigger()" (change)="trigger.set(triggerSelect.value)" #triggerSelect><option>Mudança de rotina</option><option>Sobrecarga sensorial sonora</option><option>Frustração na transição de atividade</option><option>Fome/Sono</option><option>Outro</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div>
+
+        <fieldset class="choice-field environment-field"><legend>Ambiente</legend><div class="environment-options">
+          @for (place of environments; track place) { <button type="button" [class.selected]="environment() === place" [attr.aria-pressed]="environment() === place" (click)="environment.set(place)">{{ place }}</button> }
+        </div></fieldset>
+
+        <fieldset class="choice-field intensity-field"><legend>Intensidade</legend><div class="intensity-options">
+          @for (level of levels; track level.value) { <button type="button" [class]="'intensity-option level-' + level.value + (intensity() === level.value ? ' selected' : '')" [attr.aria-pressed]="intensity() === level.value" [attr.aria-label]="level.value + ' ' + level.label" (click)="intensity.set(level.value)"><span class="face">{{ level.face }}</span><small>{{ level.label }}</small></button> }
+        </div></fieldset>
+
+        <fieldset class="choice-field duration-field"><legend>Duração aproximada</legend><div class="duration-options">
+          @for (option of durations; track option) { <button type="button" [class.selected]="duration() === option" [attr.aria-pressed]="duration() === option" (click)="duration.set(option)">{{ option }}</button> }
+        </div></fieldset>
+
+        <label class="field-label observations-label" for="observations">Observações</label>
+        <textarea id="observations" rows="3" [value]="observations()" (input)="observations.set(observationsInput.value)" #observationsInput placeholder="Descreva reações ou sensibilidades observadas..."></textarea>
+        <button class="submit-button" type="submit">Salvar registro</button>
+      </form>
+    }
+    <div class="home-indicator" aria-hidden="true"><span></span></div>
+  </div>
+</main>

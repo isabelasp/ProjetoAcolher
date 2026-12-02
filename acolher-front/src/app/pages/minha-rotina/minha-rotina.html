@@ -1,0 +1,64 @@
+<main class="routine-page">
+  <div class="phone-shell">
+    <div class="status-bar" aria-label="Barra de status">
+      <span>9:41</span>
+      <span class="status-icons" aria-hidden="true"><svg viewBox="0 0 24 16"><path d="M2 14V9m5 5V6m5 8V3m5 11V1"/></svg><svg viewBox="0 0 20 16"><path d="M1.5 5.5a12 12 0 0 1 17 0M4.5 9a8 8 0 0 1 11 0M7.5 12.5a3.5 3.5 0 0 1 5 0"/></svg><svg class="battery-icon" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3"/><path d="M24 5v4"/><rect x="3.5" y="3.5" width="15" height="7" rx="1.5" class="battery-fill"/></svg></span>
+    </div>
+
+    <div class="routine-scroll">
+      <header class="routine-header">
+        <div><h1>Minha Rotina</h1><p>{{ weekday }}</p></div>
+        <span class="progress-pill"><i></i>{{ completedCount }}/{{ items().length }} feitas</span>
+      </header>
+
+      <section class="timeline" aria-label="Atividades do dia">
+        @for (item of items(); track item.id) {
+          <article class="timeline-row" [class.is-next]="nextItem?.id === item.id" [class.is-completed]="item.completed">
+            <time>{{ item.time }}</time>
+            <div class="activity-card">
+              <button class="check-button" type="button" [class.checked]="item.completed" [attr.aria-pressed]="item.completed" [attr.aria-label]="(item.completed ? 'Desmarcar ' : 'Concluir ') + item.title" (click)="toggle(item)">
+                @if (item.completed) { <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg> }
+              </button>
+              <div class="activity-copy">
+                <div class="title-line"><h2>{{ item.title }}</h2>@if (nextItem?.id === item.id) { <span class="now-badge">AGORA</span> }</div>
+                <p class="place"><i></i>{{ item.place }}</p>
+              </div>
+              <button class="note-button" type="button" [class.has-note]="item.note" (click)="openNote(item)" [attr.aria-label]="item.note ? 'Ver ou editar observação de ' + item.title : 'Adicionar observação em ' + item.title">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11.5 2.5 14l2.5-.5L12.8 5.7a1.8 1.8 0 0 0-2.5-2.5L3 11.5Z"/><path d="m9.5 4 2.5 2.5"/></svg>
+                <span>{{ item.note ? 'Ver nota' : (nextItem?.id === item.id ? '+ Obs' : '+ Obs') }}</span>
+              </button>
+              @if (item.note) { <p class="note-preview"><span>▤</span> “{{ item.note }}”</p> }
+            </div>
+          </article>
+        }
+      </section>
+    </div>
+
+    <button class="add-button" type="button" aria-label="Adicionar atividade" (click)="editorOpen.set(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <app-bottom-navigation activeTab="Rotina" />
+  </div>
+</main>
+
+@if (selectedItem(); as selected) {
+  <div class="modal-backdrop" (click)="selectedItem.set(null)" (keydown.escape)="selectedItem.set(null)">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="note-title" (click)="$event.stopPropagation()">
+      <div class="dialog-heading"><div><p>{{ selected.time }} · {{ selected.place }}</p><h2 id="note-title">{{ selected.title }}</h2></div><button type="button" class="close-button" aria-label="Fechar" (click)="selectedItem.set(null)">×</button></div>
+      <label for="activity-note">Observação</label>
+      <textarea id="activity-note" rows="4" [value]="selected.note" #noteInput placeholder="Como foi essa atividade? O que ajudou?"></textarea>
+      <button class="save-button" type="button" (click)="saveNote(noteInput.value)">Salvar observação</button>
+    </section>
+  </div>
+}
+
+@if (editorOpen()) {
+  <div class="modal-backdrop" (click)="editorOpen.set(false)" (keydown.escape)="editorOpen.set(false)">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="add-title" (click)="$event.stopPropagation()">
+      <div class="dialog-heading"><div><p>Planejamento do dia</p><h2 id="add-title">Nova atividade</h2></div><button type="button" class="close-button" aria-label="Fechar" (click)="editorOpen.set(false)">×</button></div>
+      <form class="add-form" (submit)="$event.preventDefault(); addItem()">
+        <label for="new-activity">Atividade</label><input id="new-activity" required [value]="newTitle()" (input)="newTitle.set(titleInput.value)" #titleInput placeholder="Ex.: Brincar no parque" />
+        <div class="field-row"><div><label for="new-time">Horário</label><input id="new-time" type="time" [value]="newTime()" (input)="newTime.set(timeInput.value)" #timeInput /></div><div><label for="new-place">Local</label><input id="new-place" [value]="newPlace()" (input)="newPlace.set(placeInput.value)" #placeInput /></div></div>
+        <button class="save-button" type="submit">Adicionar à rotina</button>
+      </form>
+    </section>
+  </div>
+}

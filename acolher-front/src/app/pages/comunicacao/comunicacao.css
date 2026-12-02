@@ -1,0 +1,64 @@
+:host { display: block; min-height: 100dvh; }
+.communication-page { --ink: #273830; --paper: #faf9f6; display: flex; justify-content: center; min-height: 100dvh; background: var(--paper); color: #21352e; }
+.phone-shell { display: flex; flex-direction: column; width: 100%; min-height: 100dvh; overflow: hidden; background: var(--paper); }
+.status-bar { flex: 0 0 20px; display: flex; align-items: center; justify-content: space-between; padding: 0 27px; color: #202b27; font-size: 8px; font-weight: 750; }
+.system-icons { display: flex; align-items: center; gap: 4px; }
+.system-icons i { width: 7px; height: 7px; border-radius: 50%; background: #273830; }
+.system-icons svg { width: 13px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.system-icons .battery { width: 17px; height: 10px; }
+.battery-fill { fill: currentColor; stroke: none; }
+.communication-header { display: flex; flex: 0 0 45px; align-items: center; gap: 6px; padding: 0 14px 4px; }
+.child-avatar { display: grid; flex: 0 0 22px; width: 22px; height: 22px; place-items: center; border: 1px solid #9fe8d1; border-radius: 50%; background: #d9fff2; color: #08764e; font-size: 9px; }
+.header-copy { flex: 1; min-width: 0; }
+.header-copy h1 { margin: 0 0 1px; color: #1e3730; font-size: 9px; font-weight: 750; }
+.header-copy p { margin: 0; color: #75827d; font-size: 7px; }
+.new-card-button { display: inline-flex; flex: 0 0 auto; min-height: 22px; align-items: center; gap: 3px; padding: 0 9px; border: 0; border-radius: 999px; background: #273830; color: #fff; cursor: pointer; font: inherit; font-size: 7px; font-weight: 700; }
+.new-card-button span { font-size: 11px; line-height: 1; }
+.communication-scroll { flex: 1 1 auto; overflow-y: auto; padding: 4px 14px 16px; }
+.category-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 10px; padding: 3px; border-radius: 999px; background: #eeece7; }
+.category-tabs button { min-height: 23px; border: 0; border-radius: 999px; background: transparent; color: #59645e; cursor: pointer; font: inherit; font-size: 8px; }
+.category-tabs button.active { background: #fff; color: #253a33; box-shadow: 0 1px 3px #27383012; font-weight: 700; }
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.communication-card { display: flex; min-width: 0; min-height: 103px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 5px; border: 1px solid #e5e5de; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px #27383008; color: #1c2e28; cursor: pointer; font: inherit; transition: transform 120ms ease, box-shadow 120ms ease; }
+.communication-card:active { transform: scale(.98); }
+.communication-card.peach { border-color: #ffdc8c; }
+.communication-card.blue { border-color: #bcdcff; }
+.communication-card.green { border-color: #b7e8cf; }
+.communication-card.pink { border-color: #ffd2d5; }
+.communication-card.purple { border-color: #ddc3ff; }
+.communication-card.yellow { border-color: #f2df96; }
+.card-image { display: grid; width: 48px; height: 47px; place-items: center; margin-bottom: 1px; border-radius: 12px; background: linear-gradient(145deg, #fafbf9, #fff); font-size: 31px; line-height: 1; }
+.communication-card strong { max-width: 100%; overflow: hidden; color: #1c2925; font-size: 9px; font-weight: 750; line-height: 1.25; text-align: center; text-overflow: ellipsis; }
+.communication-card small { color: #56a37d; font-size: 7px; line-height: 1.2; }
+.communication-card.peach small { color: #d17a28; }
+.communication-card.blue small { color: #3887bb; }
+.communication-card.pink small { color: #d55569; }
+.communication-card.purple small { color: #8560c9; }
+.communication-card.yellow small { color: #9c821d; }
+app-bottom-navigation { flex: 0 0 48px; }
+.modal-backdrop { position: fixed; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px; background: #18272166; }
+.confirm-dialog, .add-dialog { position: relative; display: flex; width: 100%; max-width: 360px; flex-direction: column; align-items: center; padding: 28px 22px 22px; border: 1px solid #ebe8e2; border-radius: 22px; background: #fff; box-shadow: 0 18px 55px #19282138; text-align: center; }
+.close-button { position: absolute; top: 12px; right: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; background: #f3f5f2; color: #53645d; cursor: pointer; font: inherit; font-size: 21px; }
+.expanded-image { display: grid; width: 106px; height: 106px; place-items: center; margin: 8px 0 14px; border: 1px solid #e7eee9; border-radius: 22px; background: #f8fbf9; font-size: 62px; }
+.confirm-prompt { margin: 0 0 4px; color: #748079; font-size: 12px; }
+.confirm-dialog h2 { margin: 0; color: #273830; font-size: 23px; }
+.confirm-subtitle { margin: 5px 0 20px; color: #708078; font-size: 12px; }
+.confirm-button { display: grid; width: 100%; min-height: 46px; place-items: center; margin-top: 18px; border: 0; border-radius: 11px; background: #273830; color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 750; }
+.confirmation-check { display: grid; width: 52px; height: 52px; place-items: center; margin: 8px 0 14px; border-radius: 50%; background: #e8f3eb; color: #3e7950; font-size: 27px; }
+.confirm-dialog > p:not(.confirm-prompt):not(.confirm-subtitle) { margin: 8px 0 0; color: #66736c; font-size: 14px; }
+.dialog-heading { align-self: stretch; display: flex; justify-content: space-between; margin-bottom: 17px; text-align: left; }
+.dialog-heading p { margin: 0 0 4px; color: #77847d; font-size: 11px; }
+.dialog-heading h2 { margin: 0; color: #28433c; font-size: 20px; }
+.add-dialog form { display: flex; width: 100%; flex-direction: column; gap: 8px; text-align: left; }
+.add-dialog label { margin-top: 5px; color: #354a41; font-size: 12px; font-weight: 650; }
+.add-dialog input, .add-dialog select { width: 100%; min-height: 43px; padding: 0 11px; border: 1px solid #e2e6e0; border-radius: 10px; background: #fff; color: #33443d; font: inherit; font-size: 13px; }
+.add-dialog .confirm-button { margin-top: 10px; }
+:focus-visible { outline: 3px solid #68a4f8; outline-offset: 2px; }
+@media (min-width: 480px) {
+  .communication-page { align-items: flex-start; padding: 28px 0; background: #f0eee9; }
+  .phone-shell { width: 375px; min-height: min(740px, calc(100dvh - 56px)); border: 1px solid #ebe8e2; border-radius: 28px; box-shadow: 0 12px 40px #27383014; }
+  .communication-header { padding-inline: 14px; }
+  .communication-scroll { padding-inline: 14px; }
+  .communication-card { min-height: 103px; }
+}
+@media (min-width: 900px) { .communication-page { align-items: center; } }

@@ -26,7 +26,7 @@ export class AuthService {
       return {
         user: { id: 'usr-001', name: 'Maria Silva', email: mockCredentials.email },
         accessToken: 'mock-access-token',
-        onboardingStep: 'child',
+        onboardingStep: 'completed',
       };
     }
 

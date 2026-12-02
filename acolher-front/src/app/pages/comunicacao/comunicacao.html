@@ -1,0 +1,54 @@
+<main class="communication-page">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="system-icons" aria-hidden="true"><i></i><svg viewBox="0 0 20 16"><path d="M2 5.5a12 12 0 0 1 16 0M5 9a7 7 0 0 1 10 0M8 12.5a3 3 0 0 1 4 0"/></svg><svg class="battery" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3"/><path d="M24 5v4"/><rect x="3" y="3" width="15" height="8" rx="1" class="battery-fill"/></svg></span></div>
+    <header class="communication-header">
+      <div class="child-avatar" aria-hidden="true">L</div>
+      <div class="header-copy"><h1>Prancha de Lucas</h1><p>Toque no card para selecionar</p></div>
+      <button class="new-card-button" type="button" (click)="addCardOpen.set(true)"><span aria-hidden="true">＋</span> Novo Card</button>
+    </header>
+
+    <div class="communication-scroll">
+      <div class="category-tabs" role="tablist" aria-label="Categorias de comunicação">
+        <button type="button" role="tab" [attr.aria-selected]="category() === 'querer'" [class.active]="category() === 'querer'" (click)="category.set('querer')">Eu quero...</button>
+        <button type="button" role="tab" [attr.aria-selected]="category() === 'sentir'" [class.active]="category() === 'sentir'" (click)="category.set('sentir')">Estou sentindo...</button>
+      </div>
+
+      <section class="card-grid" [attr.aria-label]="category() === 'querer' ? 'Eu quero' : 'Estou sentindo'">
+        @for (card of visibleCards(); track card.id) {
+          <button class="communication-card" type="button" [class]="'communication-card ' + card.tone" (click)="selectedCard.set(card); added.set(false)" [attr.aria-label]="card.label + ', ' + card.subtitle">
+            <span class="card-image" aria-hidden="true">{{ card.image }}</span>
+            <strong>{{ card.label }}</strong><small>{{ card.subtitle }}</small>
+          </button>
+        }
+      </section>
+    </div>
+    <app-bottom-navigation activeTab="Início" />
+  </div>
+</main>
+
+@if (selectedCard(); as card) {
+  <div class="modal-backdrop" (click)="closeSelection()" (keydown.escape)="closeSelection()">
+    <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" (click)="$event.stopPropagation()">
+      <button class="close-button" type="button" aria-label="Fechar" (click)="closeSelection()">×</button>
+      @if (added()) {
+        <span class="confirmation-check" aria-hidden="true">✓</span><h2 id="confirm-title">Mensagem selecionada</h2><p>“{{ card.label }}”</p><button class="confirm-button" type="button" (click)="closeSelection()">Entendi</button>
+      } @else {
+        <span class="expanded-image" aria-hidden="true">{{ card.image }}</span><p class="confirm-prompt">Você quer dizer...</p><h2 id="confirm-title">{{ card.label }}</h2><p class="confirm-subtitle">{{ card.subtitle }}</p><button class="confirm-button" type="button" (click)="confirmCard()">Sim, {{ card.label }}</button>
+      }
+    </section>
+  </div>
+}
+
+@if (addCardOpen()) {
+  <div class="modal-backdrop" (click)="addCardOpen.set(false)" (keydown.escape)="addCardOpen.set(false)">
+    <section class="add-dialog" role="dialog" aria-modal="true" aria-labelledby="add-card-title" (click)="$event.stopPropagation()">
+      <div class="dialog-heading"><div><p>Personalize a prancha</p><h2 id="add-card-title">Novo Card</h2></div><button class="close-button" type="button" aria-label="Fechar" (click)="addCardOpen.set(false)">×</button></div>
+      <form (submit)="$event.preventDefault(); addCard()">
+        <label for="new-card-label">O que comunicar?</label><input id="new-card-label" required [value]="newLabel()" (input)="newLabel.set(labelInput.value)" #labelInput placeholder="Ex.: Quero desenhar" />
+        <label for="new-card-subtitle">Categoria</label><select id="new-card-subtitle" [value]="newCategory()" (change)="newCategory.set(categorySelect.value === 'sentir' ? 'sentir' : 'querer')" #categorySelect><option value="querer">Eu quero...</option><option value="sentir">Estou sentindo...</option></select>
+        <label for="new-card-context">Complemento (opcional)</label><input id="new-card-context" [value]="newSubtitle()" (input)="newSubtitle.set(subtitleInput.value)" #subtitleInput placeholder="Ex.: Atividade" />
+        <button class="confirm-button" type="submit">Adicionar card</button>
+      </form>
+    </section>
+  </div>
+}
