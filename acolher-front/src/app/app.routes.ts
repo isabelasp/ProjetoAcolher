@@ -10,15 +10,14 @@ import { Comunicacao } from './pages/comunicacao/comunicacao';
 import { Perfil } from './pages/perfil/perfil';
 import { Historico } from './pages/historico/historico';
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'login', component: LoginComponent },
+  { path: '', component: LoginComponent},
+  { path: 'criar-conta', component: CriarConta },
+  { path: 'family', component: CadastroFamilia },
+  { path: 'children', component: CadastroCrianca },
   { path: 'home', component: HomeComponent },
   { path: 'minha-rotina', component: MinhaRotina },
   { path: 'registrar-momento', component: RegistrarMomento },
   { path: 'comunicar', component: Comunicacao },
   { path: 'perfil', component: Perfil },
   { path: 'historico', component: Historico },
-  { path: 'criar-conta', component: CriarConta },
-  { path: 'family', component: CadastroFamilia },
-  { path: 'children', component: CadastroCrianca },
 ];

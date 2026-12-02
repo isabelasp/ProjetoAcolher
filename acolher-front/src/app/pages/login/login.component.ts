@@ -152,9 +152,7 @@ export class LoginComponent implements AfterViewInit {
       const response = await this.loginService.login(this.loginForm.getRawValue());
       this.toast.success(this.texts.form.loginSuccess);
 
-      localStorage.setItem('acolher.user', JSON.stringify(response.user));
-      const destination = response.onboardingStep === 'completed' ? '/home' : '/family';
-      await this.router.navigate([destination]);
+      await this.router.navigate(['/family']);
     } catch (error: unknown) {
       this.handleLoginError(error);
     } finally {

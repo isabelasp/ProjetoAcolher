@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { ButtonComponent } from '../../components/button/button.component';
 import { ChildService } from '../../services/child.service';
@@ -14,6 +14,7 @@ import { ChildService } from '../../services/child.service';
 export class CadastroCrianca {
   private readonly childService = inject(ChildService);
   private readonly toast = inject(HotToastService);
+  private readonly router = inject(Router);
   protected readonly interests = signal(['Dinossauros', 'Trens', 'Espaço']);
   protected readonly selectedInterests = signal<string[]>(['Dinossauros', 'Trens', 'Espaço']);
   protected readonly sensoryOptions = ['Sons altos', 'Luzes fortes', 'Texturas úmidas'];
@@ -29,6 +30,7 @@ export class CadastroCrianca {
     }),
     observations: new FormControl('', { nonNullable: true }),
   });
+  
   protected toggleInterest(value: string): void {
     this.selectedInterests.update((items) =>
       items.includes(value) ? items.filter((item) => item !== value) : [...items, value],
@@ -69,6 +71,7 @@ export class CadastroCrianca {
       });
       this.selectedInterests.set([]);
       this.selectedSensitivities.set([]);
+      await this.router.navigate(['/home']);
     } catch {
       this.toast.error('Não foi possível salvar o cadastro. Tente novamente.');
     } finally {
